@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PulseBoard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sign in -->
+  <section id="gate" class="gate">
+    <div class="gate-card">
+      <h1>Pulse<span>Board</span></h1>
+      <p class="sub">Secure notes and live chat.</p>
+      <div class="seg"><button id="segIn" class="on">Log in</button><button id="segUp">Sign up</button></div>
+      <input id="username" placeholder="Username" class="hidden" autocomplete="username">
+      <input id="email" type="email" placeholder="Email" autocomplete="email">
+      <input id="password" type="password" placeholder="Password (min 6)" autocomplete="current-password">
+      <button class="go" id="gateGo">Log in</button>
+      <div id="gateMsg" class="msg" role="alert"></div>
+      <p class="tiny">The first account created becomes the admin.</p>
+    </div>
+  </section>
+
+  <!-- App -->
+  <div id="app" class="app hidden">
+    <aside class="rail">
+      <div class="logo">Pulse<span>Board</span></div>
+      <nav>
+        <button data-view="notes" class="on">Notes</button>
+        <button data-view="chat">Chat</button>
+        <button data-view="admin" id="adminTab" class="hidden">Admin</button>
+      </nav>
+      <div class="me"><b id="meName"></b><small id="meRole"></small><button id="logout">Log out</button></div>
+    </aside>
+
+    <main>
+      <!-- Notes -->
+      <section id="v-notes">
+        <h2>Notes</h2>
+        <div class="panel">
+          <input id="nTitle" placeholder="Title">
+          <textarea id="nContent" placeholder="Write something"></textarea>
+          <div class="inline"><input id="nTags" placeholder="Tags, comma separated"><button class="go" id="addNote">Add note</button></div>
+        </div>
+        <div class="inline" style="margin:18px 0 6px"><input id="search" placeholder="Search notes"><input id="tagFilter" placeholder="Filter by tag"></div>
+        <div id="notes"></div>
+      </section>
+
+      <!-- Chat -->
+      <section id="v-chat" class="hidden">
+        <h2>Chat</h2>
+        <div class="chat">
+          <div class="panel">
+            <div class="inline"><input id="room" value="general" aria-label="Room name"><button id="join">Join</button></div>
+            <div id="log" class="log" aria-live="polite"></div>
+            <div id="typing" class="tiny" style="height:1.2em"></div>
+            <div class="inline"><input id="text" placeholder="Message" aria-label="Message"><button class="go" id="send">Send</button></div>
+          </div>
+          <div class="panel"><h3>Online now</h3><ul id="online" class="plain"><li class="tiny">Join a room</li></ul></div>
+        </div>
+      </section>
+
+      <!-- Admin -->
+      <section id="v-admin" class="hidden">
+        <h2>Admin</h2>
+        <div class="panel"><h3>Users</h3><div id="users"></div></div>
+        <div class="panel" style="margin-top:16px"><h3>Activity feed (from EventEmitter)</h3><div id="feed" class="feed"></div></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
